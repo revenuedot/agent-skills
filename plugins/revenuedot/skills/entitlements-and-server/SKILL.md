@@ -35,7 +35,7 @@ The knowledge server's snippet `webhook-verify-node` (`get-code-snippet`) holds 
 
 ## Step 3: Handle events safely
 
-- Answer **200** quickly. Anything else is retried after 5, 10, 20, 40 and 80 minutes, then the delivery is marked failed.
+- Answer **200** quickly. Anything else is retried after 2.5, 5, 10, 20 and 40 minutes, then the delivery is marked failed.
 - Delivery is at least once: ignore an `event.id` you already handled, using a unique index in your database.
 - Order is not guaranteed. Compare the event's timestamps (`event_timestamp_ms`, `expiration_at_ms`) with what you stored, or read the customer's current state from the REST API with a server-side secret key kept in the backend's secrets.
 - On `INITIAL_PURCHASE`, `RENEWAL`, `UNCANCELLATION` set the user's access until `expiration_at_ms`. On `EXPIRATION` remove it. On `BILLING_ISSUE` keep access if the event shows a grace period, and show the billing-issue banner (see `paywall-design`).
